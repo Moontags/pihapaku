@@ -1,41 +1,40 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { CONTACT, SERVICE_AREA_TEXT, householdDeductionRules, seasonForDate } from "./site-config";
+import { CONTACT, HOURLY_RATES, householdDeductionRules, seasonForDate } from "./site-config";
+import { AreaLinks, SiteFooter, SiteHeader } from "./site-chrome";
 
 const seasons = {
   winter: {
     label: "Talvi",
-    icon: "❄",
     image: "/piha-winter.webp",
     subtitle: "Lumityöt, hiekoitus ja pihan talviapu. Tarvittaessa paku vie tavarat kierrätykseen samalla käynnillä.",
     alt: "Kuvitettu luminen piha, jossa talkkari puhdistaa kulkuväylää ja paku odottaa talon vieressä.",
     heading: "Talven palvelut",
     cards: [
-      ["❄", "Lumityöt", "Käsilumityöt ja hiekoitus pihoille, portaille ja kulkuväylille.", "snow"],
-      ["♨", "Polttopuutyöt", "Apua polttopuiden pilkkomiseen ja pinoamiseen.", "wood"],
-      ["↗", "Tyhjennys ja poisvienti", "Varastojen ja asuntojen tyhjennykset sekä tavaroiden kierrätysvienti.", "clear"],
+      ["Lumityöt", "Käsilumityöt ja hiekoitus pihoille, portaille ja kulkuväylille.", "snow"],
+      ["Polttopuutyöt", "Apua polttopuiden pilkkomiseen ja pinoamiseen.", "wood"],
+      ["Tyhjennys ja poisvienti", "Varastojen ja asuntojen tyhjennykset sekä tavaroiden kierrätysvienti.", "clear"],
     ],
   },
   summer: {
     label: "Kesä",
-    icon: "✿",
     image: "/piha-spring.webp",
     subtitle: "Ruohonleikkuu, haravointi ja pihan siistiminen keväästä syksyyn. Keräämme ja viemme risut tarvittaessa samalla käynnillä.",
     alt: "Kuvitettu kesäpiha, jossa talkkari leikkaa nurmikkoa punaisen talon ja pakettiauton vieressä.",
     heading: "Kesän palvelut",
     cards: [
-      ["✿", "Ruohonleikkuu", "Nurmen leikkuu kertakäyntinä tai sovituin välein.", "yard"],
-      ["❧", "Haravointi ja pihan siistiminen", "Lehdet, neulaset ja pihalle jääneet oksat kasaan.", "yard"],
-      ["↗", "Risujen poisvienti", "Pihatyöt ja risujen kuljetus samalla käynnillä.", "clear"],
+      ["Ruohonleikkuu", "Nurmen leikkuu kertakäyntinä tai sovituin välein.", "yard"],
+      ["Haravointi ja pihan siistiminen", "Lehdet, neulaset ja pihalle jääneet oksat kasaan.", "yard"],
+      ["Risujen poisvienti", "Pihatyöt ja risujen kuljetus samalla käynnillä.", "clear"],
     ],
   },
 } as const;
 
 const services = {
-  yard: { name: "Piha- ja talkkarityöt", rate: 49, deductible: true },
-  home: { name: "Kotiapu ja siivous", rate: 45, deductible: true },
-  wood: { name: "Puu- ja polttopuutyöt", rate: 59, deductible: true },
+  yard: { name: "Piha- ja talkkarityöt", rate: HOURLY_RATES.yard, deductible: true },
+  home: { name: "Kotiapu ja siivous", rate: HOURLY_RATES.home, deductible: true },
+  wood: { name: "Puu- ja polttopuutyöt", rate: HOURLY_RATES.wood, deductible: true },
   snow: { name: "Lumityöt", rate: null, deductible: true },
   clear: { name: "Tyhjennys ja poisvienti", rate: null, deductible: false },
 } as const;
@@ -143,17 +142,7 @@ export default function FrontPage() {
 
   return (
     <div className="site" data-season={season}>
-      <header className="topbar">
-        <div className="wrap topbar-inner">
-          <a href="#" className="brand">Piha<span>Paku</span></a>
-          <nav aria-label="Päävalikko">
-            <a href="#palvelut">Palvelut</a>
-            <a href="#hinta">Hinnat</a>
-            <a className="nav-phone" href={CONTACT.phoneHref} aria-label={`Soita ${CONTACT.phone}`}><span aria-hidden="true">☎</span> <span className="phone-full">{CONTACT.phone}</span><span className="phone-short">Soita</span></a>
-            <a className="nav-quote" href="#tarjous">Pyydä tarjous</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader onHome />
       <main>
         <section className="hero">
           <div className="wrap hero-grid">
@@ -161,14 +150,14 @@ export default function FrontPage() {
               <div className="season-picker" role="group" aria-label="Vuodenaika">
                 {(Object.keys(seasons) as Season[]).map((key) => (
                   <button key={key} type="button" aria-pressed={season === key} onClick={() => pickSeason(key)}>
-                    <span aria-hidden="true">{seasons[key].icon}</span> {seasons[key].label}
+                    {seasons[key].label}
                   </button>
                 ))}
               </div>
               <h1>Kotitalkkari ja<br className="desktop-break" /> pihatyöt</h1>
               <p className="intro">{theme.subtitle}</p>
               <div className="actions">
-                <a className="button primary" href="#hinta">Laske hinta <span aria-hidden="true">↗</span></a>
+                <a className="button primary" href="#hinta">Laske hinta</a>
                 <a className="button secondary" href="#tarjous">Pyydä tarjous</a>
               </div>
               <p className="hero-phone">
@@ -184,18 +173,35 @@ export default function FrontPage() {
         <section className="wrap service-section" id="palvelut">
           <h2>{theme.heading}</h2>
           <div className="service-grid">
-            {theme.cards.map(([icon, title, description, key]) => (
+            {theme.cards.map(([title, description, key]) => (
               <article className="service-card" key={title}>
-                <span className="service-icon" aria-hidden="true">{icon}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
                 <a href={services[key].rate === null ? "#tarjous" : "#hinta"} onClick={() => setService(key)}>
-                  {services[key].rate === null ? "Pyydä tarjous" : "Laske hinta"} →
+                  {services[key].rate === null ? "Pyydä tarjous" : "Laske hinta"}
                 </a>
               </article>
             ))}
           </div>
-          <p className="area" id="alue"><strong>Palvelualue:</strong> {SERVICE_AREA_TEXT}.</p>
+          <div className="area" id="alue">
+            <strong>Palvelualue</strong>
+            <AreaLinks />
+          </div>
+        </section>
+
+        <section className="wrap about" aria-labelledby="tekija">
+          <h2 id="tekija">Kuka tekee?</h2>
+          <div className="about-text">
+            <p>
+              Hei, olen Jari Peltola Riihimäeltä. Teen lumi- ja pihatyöt itse, ja samalla pakulla ajan myös{" "}
+              <a href="https://www.pakuvie.fi/">Pakuvien</a> kuljetukset ja muutot. Siksi risut, roskat ja ylimääräiset
+              tavarat lähtevät kyytiin samalla käynnillä, eikä erillistä jätekuljetusta tarvitse tilata.
+            </p>
+            <p>
+              Soita tai laita viesti, niin sovitaan aika. Kiireelliset lumityöt hoidan mahdollisimman nopeasti:{" "}
+              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.
+            </p>
+          </div>
         </section>
 
         <section className="wrap tools" aria-label="Hinnat ja tarjouspyyntö">
@@ -238,19 +244,19 @@ export default function FrontPage() {
               {services[service].deductible
                 ? `Kotitalousvähennys ${deduction.year}: ${Math.round(deduction.rate * 100)}\u00a0% työn osuudesta, enintään ${wholeEuros.format(deduction.max)} henkilöä kohden vuodessa. Omavastuu ${wholeEuros.format(deduction.selfShare)} vähennetään kerran vuodessa. Matkalisä ei ole vähennyskelpoinen. `
                 : "Kuljetus ja jätteiden poisvienti eivät ole kotitalousvähennyskelpoisia. "}
-              <a href="https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyslaskuri/" target="_blank" rel="noopener noreferrer">Verohallinnon laskuri ↗</a>
+              <a href="https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyslaskuri/" target="_blank" rel="noopener noreferrer">Verohallinnon laskuri</a>
             </p>
           </div>
           <div className="panel" id="tarjous">
             <h2>Pyydä tarjous</h2>
             <p className="muted">
-              Kerro mitä tarvitset, niin palaamme asiaan pian. Voit myös soittaa <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>,
-              lähettää sähköpostia <a className="nowrap" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> tai <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">viestin Messengerissä</a>.
+              Kerro, mitä tarvitset, niin palaan asiaan pian. Voit myös soittaa <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>,
+              lähettää sähköpostia <a className="nowrap" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> tai <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">viestin WhatsAppissa</a>.
             </p>
             {send.status === "sent" ? (
               <div className="sent" role="status">
                 <strong>Kiitos, tarjouspyyntö on lähetetty!</strong>
-                <p>Otamme yhteyttä mahdollisimman pian. Kiireellisissä asioissa soita <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p>
+                <p>Otan yhteyttä mahdollisimman pian. Kiireellisissä asioissa soita <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p>
                 <button type="button" className="button secondary" onClick={() => setSend({ status: "idle" })}>Lähetä uusi pyyntö</button>
               </div>
             ) : (
@@ -283,31 +289,7 @@ export default function FrontPage() {
           </div>
         </section>
       </main>
-      <footer>
-        <div className="wrap footer-grid">
-          <div className="footer-brand">
-            <span className="brand">Piha<span>Paku</span></span>
-            <p>Kotitalkkari- ja pihatyöt, lumityöt sekä tavaroiden poisvienti samalla käynnillä.</p>
-          </div>
-          <div>
-            <h2 className="footer-title">Yhteystiedot</h2>
-            <ul className="footer-list">
-              <li><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
-              <li><a className="nowrap" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">Messenger ↗</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="footer-title">Palvelualue</h2>
-            <p>{SERVICE_AREA_TEXT.charAt(0).toUpperCase() + SERVICE_AREA_TEXT.slice(1)}.</p>
-            <p><a href="https://www.pakuvie.fi/">Kuljetukset ja muutot · Pakuvie ↗</a></p>
-          </div>
-        </div>
-        <div className="wrap footer-note">
-          <span>© {new Date().getFullYear()} PihaPaku</span>
-          <span>Hinnat sis. ALV 25,5&nbsp;%.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

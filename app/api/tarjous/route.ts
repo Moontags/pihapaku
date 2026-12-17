@@ -158,7 +158,7 @@ function operatorEmail(quote: Quote) {
 
 function customerEmail(quote: Quote) {
   const service = SERVICE_NAMES[quote.palvelu];
-  const textBody = `Hei ${quote.nimi},\n\nkiitos tarjouspyynnöstä (${service}). Palaamme asiaan mahdollisimman pian.\nKiireellisissä asioissa soita ${CONTACT.phone}.\n\nYstävällisin terveisin\nPihaPaku\n${CONTACT.phone} · ${CONTACT.email}`;
+  const textBody = `Hei ${quote.nimi},\n\nkiitos tarjouspyynnöstä (${service}). Palaan asiaan mahdollisimman pian.\nKiireellisissä asioissa soita ${CONTACT.phone}.\n\nYstävällisin terveisin\nPihaPaku\n${CONTACT.phone} · ${CONTACT.email}`;
   return {
     to: [quote.sahkoposti!],
     reply_to: CONTACT.email,
