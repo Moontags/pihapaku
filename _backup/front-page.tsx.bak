@@ -1,0 +1,183 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+const seasons = {
+  winter: {
+    label: "Talvi",
+    subtitle: "Lumityöt, hiekoitus ja pihan talviapu. Tarvittaessa paku vie tavarat kierrätykseen samalla käynnillä.",
+    alt: "Kuvitettu luminen piha, jossa talkkari puhdistaa kulkuväylää ja paku odottaa talon vieressä.",
+    cards: [
+      ["❄", "Pihatyöt", "Lumityöt ja hiekoitus pihoille, portaille ja kulkuväylille.", "snow"],
+      ["♨", "Polttopuutyöt", "Apua polttopuiden pilkkomiseen ja pinoamiseen.", "wood"],
+      ["↗", "Tyhjennys ja poisvienti", "Varastojen ja asuntojen tyhjennykset sekä tavaroiden kierrätysvienti.", "clear"],
+    ],
+  },
+  spring: {
+    label: "Kevät",
+    subtitle: "Ruohonleikkuu, haravointi ja kevätsiivous pihalle. Keräämme ja viemme risut tarvittaessa samalla käynnillä.",
+    alt: "Kuvitettu kevätpiha, jossa talkkari leikkaa nurmikkoa punaisen talon ja pakettiauton vieressä.",
+    cards: [
+      ["✿", "Ruohonleikkuu", "Nurmen leikkuu kertakäyntinä tai sovituin välein.", "yard"],
+      ["❧", "Haravointi ja pihan siistiminen", "Lehdet, neulaset ja talven jäljiltä pihalle jääneet oksat kasaan.", "yard"],
+      ["↗", "Risujen poisvienti", "Pihatyöt ja risujen kuljetus samalla käynnillä.", "clear"],
+    ],
+  },
+} as const;
+
+const services = {
+  yard: { name: "Piha- ja talkkarityöt", rate: 49 },
+  home: { name: "Kotiapu ja siivous", rate: 45 },
+  wood: { name: "Puu- ja polttopuutyöt", rate: 59 },
+  snow: { name: "Lumityöt", rate: null },
+  clear: { name: "Tyhjennys ja poisvienti", rate: null },
+} as const;
+
+type Service = keyof typeof services;
+type Season = keyof typeof seasons;
+
+const travelBands = [
+  { label: "Enintään 15 km", fee: 0, minimum: 2 },
+  { label: "Yli 15–30 km", fee: 19, minimum: 2 },
+  { label: "Yli 30–50 km", fee: 35, minimum: 3 },
+  { label: "Yli 50–80 km", fee: 55, minimum: 4 },
+  { label: "Yli 80 km", fee: null, minimum: 2 },
+];
+
+const euros = new Intl.NumberFormat("fi-FI", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 2,
+});
+
+export default function FrontPage() {
+  const [season, setSeason] = useState<Season>("winter");
+  const [service, setService] = useState<Service>("yard");
+  const [bandIndex, setBandIndex] = useState(0);
+  const [hours, setHours] = useState(2);
+  const [extras, setExtras] = useState(false);
+  const theme = seasons[season];
+  const band = travelBands[bandIndex];
+  const bookedHours = Math.max(hours, band.minimum);
+  const rate = services[service].rate;
+  const work = rate === null ? null : rate * bookedHours;
+  const estimate = work === null || band.fee === null ? null : work + band.fee;
+
+  function draftQuote(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const body = [
+      "Hei, pyydän tarjousta PihaPakulta.",
+      "",
+      `Palvelu: ${services[service].name}`,
+      `Kohde: ${fields.get("kohde")}`,
+      `Työn kuvaus: ${fields.get("kuvaus")}`,
+      extras ? "Tarvitsen myös poisviennin tai toisen tekijän." : "",
+      `Nimi: ${fields.get("nimi")}`,
+    ].filter(Boolean).join("\n");
+    window.location.href = `mailto:info@mediasata.fi?subject=${encodeURIComponent("PihaPaku – tarjouspyyntö")}&body=${encodeURIComponent(body)}`;
+  }
+
+  return (
+    <div className="site" data-season={season}>
+      <header className="topbar">
+        <div className="wrap topbar-inner">
+          <a href="#" className="brand">Piha<span>Paku</span><i aria-hidden="true">✦</i></a>
+          <nav aria-label="Päävalikko">
+            <a href="#palvelut">Palvelut</a>
+            <a href="#hinta">Hinnat</a>
+            <a className="nav-quote" href="#tarjous">Pyydä tarjous</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <div className="season-picker" role="group" aria-label="Vuodenaika">
+                {(Object.keys(seasons) as Season[]).map((key) => (
+                  <button key={key} type="button" aria-pressed={season === key} onClick={() => setSeason(key)}>
+                    <span aria-hidden="true">{key === "winter" ? "❄" : "✿"}</span> {seasons[key].label}
+                  </button>
+                ))}
+              </div>
+              <h1>Kotitalkkari ja<br className="desktop-break" /> pihatyöt</h1>
+              <p className="intro">{theme.subtitle}</p>
+              <div className="actions">
+                <a className="button primary" href="#hinta">Laske hinta <span aria-hidden="true">↗</span></a>
+                <a className="button secondary" href="#tarjous">Pyydä tarjous</a>
+              </div>
+            </div>
+            <div className="hero-art" key={season}>
+              <img src={`/piha-${season}.webp`} alt={theme.alt} width={1440} height={960} fetchPriority="high" />
+            </div>
+          </div>
+        </section>
+
+        <section className="wrap service-section" id="palvelut">
+          <h2>{theme.label === "Talvi" ? "Talven palvelut" : "Kevään palvelut"}</h2>
+          <div className="service-grid">
+            {theme.cards.map(([icon, title, description, key]) => (
+              <article className="service-card" key={title}>
+                <span className="service-icon" aria-hidden="true">{icon}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <a href={services[key].rate === null ? "#tarjous" : "#hinta"} onClick={() => setService(key)}>
+                  {services[key].rate === null ? "Pyydä tarjous" : "Laske hinta"} →
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap tools" aria-label="Hinnat ja tarjouspyyntö">
+          <div className="panel" id="hinta">
+            <h2>Laske hinta</h2>
+            <p className="muted">Näet arvion työstä ja matkalisästä. Hinnat sisältävät ALV:n.</p>
+            <label>Palvelu
+              <select value={service} onChange={(event) => setService(event.target.value as Service)}>
+                {(Object.keys(services) as Service[]).map((key) => <option key={key} value={key}>{services[key].name}</option>)}
+              </select>
+            </label>
+            <label>Ajomatka lähtöpaikastamme
+              <select value={bandIndex} onChange={(event) => setBandIndex(Number(event.target.value))}>
+                {travelBands.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
+              </select>
+            </label>
+            {estimate !== null && (
+              <label>Työaika (h), vähintään {band.minimum} h
+                <input type="number" min={band.minimum} step="0.5" max="100" value={bookedHours}
+                  onChange={(event) => setHours(Math.min(100, Math.max(0, event.target.valueAsNumber || 0)))} />
+              </label>
+            )}
+            <label className="check"><input type="checkbox" checked={extras} onChange={(event) => setExtras(event.target.checked)} /> Tarvitsen myös poisviennin tai toisen tekijän</label>
+            <div className="estimate" aria-live="polite">
+              {estimate === null ? <strong>Hinta tarjouksen mukaan</strong> : <>
+                <span>{extras ? "Työ ja matka ilman lisäpalveluita" : "Hinta-arvio"}</span>
+                <strong>{euros.format(estimate)}</strong>
+                <small>Työ {euros.format(work ?? 0)} · Matkalisä {euros.format(band.fee ?? 0)}</small>
+              </>}
+            </div>
+            <a href="https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyslaskuri/">Verohallinnon kotitalousvähennyslaskuri ↗</a>
+          </div>
+          <div className="panel" id="tarjous">
+            <h2>Pyydä tarjous</h2>
+            <p className="muted">Kerro mitä tarvitset. Voit liittää kuvat sähköpostiluonnokseen ennen lähetystä.</p>
+            <form onSubmit={draftQuote}>
+              <label>Palvelu
+                <select value={service} onChange={(event) => setService(event.target.value as Service)}>
+                  {(Object.keys(services) as Service[]).map((key) => <option key={key} value={key}>{services[key].name}</option>)}
+                </select>
+              </label>
+              <label>Nimi<input name="nimi" autoComplete="name" maxLength={120} required /></label>
+              <label>Kohteen postinumero<input name="kohde" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" title="Anna viisinumeroinen postinumero" required /></label>
+              <label>Työn kuvaus<textarea name="kuvaus" rows={4} maxLength={1200} required /></label>
+              <button className="button primary" type="submit">Avaa sähköpostiluonnos ↗</button>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer><div className="wrap footer-inner"><span className="brand">Piha<span>Paku</span></span><a href="https://www.pakuvie.fi/">Kuljetukset · Pakuvie ↗</a><a href="mailto:info@mediasata.fi">info@mediasata.fi</a></div></footer>
+    </div>
+  );
+}
