@@ -145,7 +145,7 @@ export default function FrontPage() {
     <div className="site" data-season={season}>
       <header className="topbar">
         <div className="wrap topbar-inner">
-          <a href="#" className="brand">Piha<span>Paku</span><i aria-hidden="true">✦</i></a>
+          <a href="#" className="brand">Piha<span>Paku</span></a>
           <nav aria-label="Päävalikko">
             <a href="#palvelut">Palvelut</a>
             <a href="#hinta">Hinnat</a>
@@ -201,7 +201,7 @@ export default function FrontPage() {
         <section className="wrap tools" aria-label="Hinnat ja tarjouspyyntö">
           <div className="panel" id="hinta">
             <h2>Laske hinta</h2>
-            <p className="muted">Näet arvion työstä ja matkalisästä. Hinnat sisältävät ALV:n 25,5 %.</p>
+            <p className="muted">Näet arvion työstä ja matkalisästä. Hinnat sisältävät ALV:n 25,5&nbsp;%.</p>
             <label>Palvelu
               <select value={service} onChange={(event) => setService(event.target.value as Service)}>
                 {(Object.keys(services) as Service[]).map((key) => <option key={key} value={key}>{services[key].name}</option>)}
@@ -236,7 +236,7 @@ export default function FrontPage() {
             </div>
             <p className="fineprint">
               {services[service].deductible
-                ? `Kotitalousvähennys ${deduction.year}: ${Math.round(deduction.rate * 100)} % työn osuudesta, enintään ${wholeEuros.format(deduction.max)} henkilöä kohden vuodessa. Omavastuu ${wholeEuros.format(deduction.selfShare)} vähennetään kerran vuodessa. Matkalisä ei ole vähennyskelpoinen. `
+                ? `Kotitalousvähennys ${deduction.year}: ${Math.round(deduction.rate * 100)}\u00a0% työn osuudesta, enintään ${wholeEuros.format(deduction.max)} henkilöä kohden vuodessa. Omavastuu ${wholeEuros.format(deduction.selfShare)} vähennetään kerran vuodessa. Matkalisä ei ole vähennyskelpoinen. `
                 : "Kuljetus ja jätteiden poisvienti eivät ole kotitalousvähennyskelpoisia. "}
               <a href="https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyslaskuri/" target="_blank" rel="noopener noreferrer">Verohallinnon laskuri ↗</a>
             </p>
@@ -245,7 +245,7 @@ export default function FrontPage() {
             <h2>Pyydä tarjous</h2>
             <p className="muted">
               Kerro mitä tarvitset, niin palaamme asiaan pian. Voit myös soittaa <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>,
-              lähettää sähköpostia <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> tai <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">viestin Messengerissä</a>.
+              lähettää sähköpostia <a className="nowrap" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> tai <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">viestin Messengerissä</a>.
             </p>
             {send.status === "sent" ? (
               <div className="sent" role="status">
@@ -284,16 +284,28 @@ export default function FrontPage() {
         </section>
       </main>
       <footer>
-        <div className="wrap footer-inner">
-          <span className="brand">Piha<span>Paku</span></span>
-          <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">Messenger ↗</a>
-          <a href="https://www.pakuvie.fi/">Kuljetukset · Pakuvie ↗</a>
+        <div className="wrap footer-grid">
+          <div className="footer-brand">
+            <span className="brand">Piha<span>Paku</span></span>
+            <p>Kotitalkkari- ja pihatyöt, lumityöt sekä tavaroiden poisvienti samalla käynnillä.</p>
+          </div>
+          <div>
+            <h2 className="footer-title">Yhteystiedot</h2>
+            <ul className="footer-list">
+              <li><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+              <li><a className="nowrap" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+              <li><a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">Messenger ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="footer-title">Palvelualue</h2>
+            <p>{SERVICE_AREA_TEXT.charAt(0).toUpperCase() + SERVICE_AREA_TEXT.slice(1)}.</p>
+            <p><a href="https://www.pakuvie.fi/">Kuljetukset ja muutot · Pakuvie ↗</a></p>
+          </div>
         </div>
         <div className="wrap footer-note">
-          <span>© {new Date().getFullYear()} PihaPaku · Palvelualue: {SERVICE_AREA_TEXT}.</span>
-          <span>Hinnat sis. ALV 25,5 %.</span>
+          <span>© {new Date().getFullYear()} PihaPaku</span>
+          <span>Hinnat sis. ALV 25,5&nbsp;%.</span>
         </div>
       </footer>
     </div>

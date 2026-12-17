@@ -1,7 +1,7 @@
 // Yhteiset yhteystiedot ja palvelualue (samat kuin pakuvie.fi:ssä).
 export const CONTACT = {
   email: "kuljetus@pakuvie.fi",
-  phone: "050 354 7763",
+  phone: "050\u00a0354\u00a07763", // sitovat välilyönnit: numero ei katkea rivinvaihdossa
   phoneHref: "tel:+358503547763",
   messenger: "https://m.me/1387347754452590",
 } as const;
