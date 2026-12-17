@@ -189,17 +189,16 @@ export default function FrontPage() {
           </div>
         </section>
 
-        <section className="wrap about" aria-labelledby="tekija">
-          <h2 id="tekija">Kuka tekee?</h2>
+        <section className="wrap about" aria-labelledby="tietoa">
+          <h2 id="tietoa">PihaPaku lyhyesti</h2>
           <div className="about-text">
             <p>
-              Hei, olen Jari Peltola Riihimäeltä. Teen lumi- ja pihatyöt itse, ja samalla pakulla ajan myös{" "}
-              <a href="https://www.pakuvie.fi/">Pakuvien</a> kuljetukset ja muutot. Siksi risut, roskat ja ylimääräiset
-              tavarat lähtevät kyytiin samalla käynnillä, eikä erillistä jätekuljetusta tarvitse tilata.
+              PihaPaku hoitaa lumityöt, pihatyöt ja kotitalkkarin tehtävät. Risut, roskat ja ylimääräiset tavarat
+              lähtevät pakun kyydissä samalla käynnillä, joten erillistä jätekuljetusta ei tarvitse tilata.
             </p>
             <p>
-              Soita tai laita viesti, niin sovitaan aika. Kiireelliset lumityöt hoidan mahdollisimman nopeasti:{" "}
-              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.
+              Kauttamme onnistuvat myös <a href="https://www.pakuvie.fi/">kuljetukset ja muutot</a>. Soita tai laita
+              viesti, niin sovitaan aika: <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.
             </p>
           </div>
         </section>
