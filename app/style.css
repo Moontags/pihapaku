@@ -236,3 +236,8 @@ footer .area-links a:hover { text-decoration: underline; }
   #hinta { display: flex; flex-direction: column; }
   #hinta > .fineprint { margin-top: auto; padding-top: 10px; }
 }
+
+/* Mobiilissa etusivun hero-osiossa ei näytetä Laske hinta / Pyydä tarjous -nappeja */
+@media (max-width: 560px) {
+  .hero:not(.page-hero) .actions { display: none; }
+}
