@@ -229,10 +229,12 @@ export default function FrontPage() {
               {estimate === null ? <>
                 <strong>Hinta tarjouksen mukaan</strong>
                 {services[service].deductible && <small>Työn osuus on kotitalousvähennyskelpoinen.</small>}
+                <small className="includes">Palvelu sisältää moottorisahat, raivaussahat, haravat ja lumikolat. Hiekoitushiekka laskutetaan erikseen.</small>
               </> : <>
                 <span>{extras ? "Työ ja matka ilman lisäpalveluita" : "Hinta-arvio"}</span>
                 <strong>{euros.format(estimate)}</strong>
                 <small>Työ {euros.format(work ?? 0)} · Matkalisä {euros.format(band.fee ?? 0)}</small>
+                <small className="includes">Palvelu sisältää moottorisahat, raivaussahat, haravat ja lumikolat. Hiekoitushiekka laskutetaan erikseen.</small>
                 {deductionAmount > 0 && <div className="deduction">
                   <span>Kotitalousvähennys enintään <b>−{euros.format(deductionAmount)}</b></span>
                   <span>Hinta vähennyksen jälkeen n. <b>{euros.format(estimate - deductionAmount)}</b></span>
@@ -268,13 +270,13 @@ export default function FrontPage() {
                 <label>Nimi<input name="nimi" autoComplete="name" maxLength={120} required /></label>
                 <div className="field-row">
                   <label>Puhelin<input name="puhelin" type="tel" autoComplete="tel" maxLength={30} pattern="[+0-9][0-9 \-]{5,25}" title="Anna puhelinnumero" required /></label>
-                  <label><span>Sähköposti <span className="optional">(valinnainen)</span></span><input name="sahkoposti" type="email" autoComplete="email" maxLength={160} /></label>
+                  <label><span>Sähköposti</span><input name="sahkoposti" type="email" autoComplete="email" maxLength={160} /></label>
                 </div>
                 <div className="field-row">
                   <label>Kohteen postinumero<input name="postinumero" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" title="Anna viisinumeroinen postinumero" required /></label>
-                  <label><span>Toivottu ajankohta <span className="optional">(valinnainen)</span></span><input name="ajankohta" maxLength={120} placeholder="esim. ensi viikolla" /></label>
+                  <label><span>Toivottu ajankohta</span><input name="ajankohta" maxLength={120} /></label>
                 </div>
-                <label><span>Kohteen osoite <span className="optional">(valinnainen)</span></span><input name="osoite" autoComplete="street-address" maxLength={200} /></label>
+                <label><span>Kohteen osoite</span><input name="osoite" autoComplete="street-address" maxLength={200} /></label>
                 <label>Työn kuvaus<textarea name="kuvaus" rows={4} maxLength={2000} required /></label>
                 <label className="hp" aria-hidden="true">Jätä tyhjäksi<input name="website" tabIndex={-1} autoComplete="off" /></label>
                 <p className="fineprint">Tietoja käytetään vain tarjouksen tekemiseen ja yhteydenottoon.</p>

@@ -5,7 +5,7 @@ import "./style.css";
 
 const title = "PihaPaku | Lumityöt, pihatyöt ja kotitalkkari";
 const description =
-  "Käsilumityöt, hiekoitus, ruohonleikkuu, haravointi, polttopuutyöt ja tavaroiden poisvienti Uudellamaalla ja Kanta-Hämeessä. Hinta-arvio kotitalousvähennyksellä, pyydä tarjous: 050 354 7763.";
+  "Käsilumityöt, hiekoitus, ruohonleikkuu, haravointi, polttopuutyöt ja tavaroiden poisvienti Uudellamaalla, Kanta-Hämeessä ja Päijät-Hämeessä. Hinta-arvio kotitalousvähennyksellä, pyydä tarjous: 050 354 7763.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

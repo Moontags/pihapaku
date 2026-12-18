@@ -241,3 +241,5 @@ footer .area-links a:hover { text-decoration: underline; }
 @media (max-width: 560px) {
   .hero:not(.page-hero) .actions { display: none; }
 }
+
+.estimate .includes { margin-top: 6px; }
