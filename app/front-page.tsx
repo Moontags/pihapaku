@@ -45,10 +45,10 @@ type SendState = { status: "idle" | "sending" | "sent" | "fallback" | "error"; m
 
 const travelBands = [
   { label: "Enintään 15 km", fee: 0, minimum: 2 },
-  { label: "Yli 15–30 km", fee: 19, minimum: 2 },
-  { label: "Yli 30–50 km", fee: 35, minimum: 3 },
-  { label: "Yli 50–80 km", fee: 55, minimum: 4 },
-  { label: "Yli 80 km", fee: null, minimum: 2 },
+  { label: "15–30 km", fee: 19, minimum: 2 },
+  { label: "30–50 km", fee: 35, minimum: 3 },
+  { label: "50–80 km", fee: 55, minimum: 4 },
+  { label: "80+ km", fee: null, minimum: 2 },
 ];
 
 const euros = new Intl.NumberFormat("fi-FI", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
@@ -56,7 +56,7 @@ const wholeEuros = new Intl.NumberFormat("fi-FI", { style: "currency", currency:
 
 export default function FrontPage() {
   const [season, setSeason] = useState<Season>("winter");
-  const [service, setService] = useState<Service>("snow");
+  const [service, setService] = useState<Service>("yard");
   const [bandIndex, setBandIndex] = useState(0);
   const [hoursText, setHoursText] = useState("2");
   const [extras, setExtras] = useState(false);
@@ -66,7 +66,7 @@ export default function FrontPage() {
   useEffect(() => {
     const auto = seasonForDate();
     setSeason(auto);
-    setService(auto === "winter" ? "snow" : "yard");
+    setService("yard");
   }, []);
 
   const theme = seasons[season];
@@ -81,7 +81,7 @@ export default function FrontPage() {
 
   function pickSeason(key: Season) {
     setSeason(key);
-    setService(key === "winter" ? "snow" : "yard");
+    setService("yard");
   }
 
   function mailtoHref(fields: FormData) {
@@ -279,7 +279,7 @@ export default function FrontPage() {
                 <label><span>Kohteen osoite</span><input name="osoite" autoComplete="street-address" maxLength={200} /></label>
                 <label>Työn kuvaus<textarea name="kuvaus" rows={4} maxLength={2000} required /></label>
                 <label className="hp" aria-hidden="true">Jätä tyhjäksi<input name="website" tabIndex={-1} autoComplete="off" /></label>
-                <p className="fineprint">Tietoja käytetään vain tarjouksen tekemiseen ja yhteydenottoon.</p>
+                <p className="fineprint">Tietoja käytetään vain tarjouksen tekemiseen ja yhteydenottoon. Katso <a href="/sopimusehdot">sopimusehdot</a>.</p>
                 {send.status === "error" && <p className="form-error" role="alert">{send.message} Voit myös soittaa {CONTACT.phone}.</p>}
                 {send.status === "fallback" && <p className="form-error" role="status">Lähetys ei onnistunut suoraan, joten avasimme sähköpostiluonnoksen. Voit myös soittaa {CONTACT.phone}.</p>}
                 <button className="button primary" type="submit" disabled={send.status === "sending"}>

@@ -54,7 +54,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="wrap footer-note">
-        <span>© {new Date().getFullYear()} PihaPaku</span>
+        <span>© {new Date().getFullYear()} PihaPaku · <a href="/sopimusehdot">Sopimusehdot</a></span>
         <span>Hinnat sis. ALV 25,5&nbsp;%.</span>
       </div>
     </footer>
